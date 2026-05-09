@@ -1,4 +1,4 @@
-name: shellcheck
+name: ci
 
 on:
   push:
@@ -15,10 +15,10 @@ jobs:
       - name: Install shellcheck
         run: sudo apt-get update && sudo apt-get install -y shellcheck
 
-      - name: Lint hooks/
+      - name: Lint hooks/ and tests/
         run: |
           set -e
-          files=$(git ls-files 'hooks/*.sh')
+          files=$(git ls-files 'hooks/*.sh' 'tests/*.sh')
           if [ -z "$files" ]; then
             echo "No shell scripts found."
             exit 0
@@ -27,3 +27,11 @@ jobs:
           # shellcheck は引数リストに対して一括で走らせる
           # shellcheck disable=SC2086
           shellcheck $files
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Run hook tests
+        run: bash tests/bash-backtick-check.test.sh

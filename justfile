@@ -3,9 +3,13 @@
 default:
     @just --list
 
-# shellcheck (hooks/ 配下の .sh を検査)
+# shellcheck (hooks/ + tests/ 配下の .sh を検査)
 lint:
-    shellcheck hooks/*.sh
+    shellcheck hooks/*.sh tests/*.sh
+
+# hook の検出ロジックを検証 (block/pass/edge/fail-open)
+test:
+    bash tests/bash-backtick-check.test.sh
 
 # プラグイン manifest の検証
 validate:
@@ -71,7 +75,7 @@ bump-version level="patch":
     jq --arg v "$NEW" '.metadata.version = $v' .claude-plugin/marketplace.json > tmp.$$.json && mv tmp.$$.json .claude-plugin/marketplace.json
     echo "Version bumped: $CURRENT -> $NEW"
 
-# push (lint + validate + version 一致 + 翻訳整合性チェック後に @- を push)
-push: ensure-clean lint validate check-versions check-translations
+# push (lint + test + validate + version 一致 + 翻訳整合性チェック後に @- を push)
+push: ensure-clean lint test validate check-versions check-translations
     jj bookmark set main -r @-
     jj git push --bookmark main
