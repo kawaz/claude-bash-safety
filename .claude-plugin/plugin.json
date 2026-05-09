@@ -1,0 +1,8 @@
+{
+  "name": "bash-safety",
+  "description": "Lightweight Bash command safety hooks for Claude Code (Markdown-style backtick mis-execution detection, etc.)",
+  "version": "0.1.0",
+  "author": { "name": "kawaz" },
+  "license": "MIT",
+  "repository": "https://github.com/kawaz/claude-bash-safety"
+}

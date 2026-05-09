@@ -1,0 +1,12 @@
+{
+  "name": "bash-safety",
+  "owner": { "name": "kawaz" },
+  "metadata": { "description": "Lightweight Bash command safety hooks for Claude Code", "version": "0.1.0", "license": "MIT" },
+  "plugins": [
+    {
+      "name": "bash-safety",
+      "description": "PreToolUse(Bash) hooks that catch easy-to-miss shell parser footguns (e.g. Markdown-style `backticks` accidentally left inside double-quoted command substitution)",
+      "source": "./"
+    }
+  ]
+}
