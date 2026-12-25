@@ -77,5 +77,5 @@ bump-version level="patch":
 
 # push (lint + test + validate + version 一致 + 翻訳整合性チェック後に @- を push)
 push: ensure-clean lint test validate check-versions check-translations
-    jj bookmark set main -r @-
+    jj bookmark advance main --to @-
     jj git push --bookmark main
